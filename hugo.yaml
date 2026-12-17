@@ -1,0 +1,61 @@
+baseURL: https://go-waitfor.github.io/
+title: waitfor
+locale: en
+disableKinds: [taxonomy, term, RSS, sitemap, robotsTXT]
+module:
+  hugoVersion:
+    min: "0.171.1"
+    max: "0.171.1"
+  imports:
+    - path: github.com/imfing/hextra
+      mounts:
+        - { source: layouts, target: layouts }
+        - { source: assets, target: assets }
+        - { source: i18n, target: i18n }
+        - { source: data, target: data }
+        - { source: LICENSE, target: static/licenses/hextra.txt }
+  mounts:
+    - { source: assets, target: assets }
+    - { source: static, target: static }
+    - { source: node_modules/flexsearch/LICENSE, target: static/licenses/flexsearch.txt }
+    - source: node_modules/flexsearch/dist/flexsearch.bundle.min.js
+      target: assets/js/vendor/flexsearch.js
+markup:
+  highlight:
+    noClasses: false
+    tabWidth: 4
+  tableOfContents:
+    startLevel: 2
+    endLevel: 2
+menus:
+  main:
+    - name: Search
+      weight: 1
+      params: { type: search }
+    - name: GitHub
+      weight: 2
+      url: https://github.com/go-waitfor
+      params: { icon: github }
+    - name: Theme
+      weight: 3
+      params: { type: theme-toggle }
+params:
+  release: v2.0.0
+  highlight:
+    copy:
+      display: always
+  navbar:
+    width: wide
+  page:
+    width: wide
+  theme:
+    default: system
+    displayToggle: false
+  footer:
+    enable: false
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      js: js/vendor/flexsearch.js

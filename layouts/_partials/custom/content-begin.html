@@ -1,0 +1,12 @@
+{{- if and .IsPage (eq .Section "integrations") -}}
+  <dl class="resource">
+    <dt>Ready when</dt>
+    <dd>{{ .Params.ready }}</dd>
+    <dt>URL schemes</dt>
+    <dd>{{ range .Params.schemes }}<code>{{ . }}</code> {{ end }}</dd>
+    <dt>Go module</dt>
+    <dd><a href="https://pkg.go.dev/{{ .Params.module }}"><code>{{ .Params.module }}</code></a></dd>
+    <dt>CLI</dt>
+    <dd>{{ if .Params.cli }}Included in <a href="/cli-reference/">waitfor {{ site.Params.release }}</a>{{ else }}Requires a separate build{{ end }}</dd>
+  </dl>
+{{- end -}}

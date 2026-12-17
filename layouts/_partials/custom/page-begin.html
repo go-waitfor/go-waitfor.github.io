@@ -1,0 +1,9 @@
+{{- with .Params.group -}}
+  <nav class="trail" aria-label="Breadcrumb" id="main">
+    <a href="/" aria-label="Home">{{ partial "utils/icon.html" (dict "name" "home") }}</a>
+    {{ partial "utils/icon.html" (dict "name" "chevron-right") }}
+    <span>{{ . }}</span>
+    {{ partial "utils/icon.html" (dict "name" "chevron-right") }}
+    <span aria-current="page">{{ $.Title }}</span>
+  </nav>
+{{- end -}}

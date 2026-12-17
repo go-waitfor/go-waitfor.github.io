@@ -1,0 +1,11 @@
+<figure class="flow" aria-label="waitfor checks the HTTP API, database and configuration file concurrently. When all three are ready, it starts the app.">
+  <div class="sources">
+    {{ range slice (slice "web" "HTTP API") (slice "db" "Database") (slice "file" "Config file") }}
+      <div>{{ partial "flow-icon" (index . 0) }}<span>{{ index . 1 }}</span>{{ partial "flow-icon" "check" }}</div>
+    {{ end }}
+  </div>
+  <svg class="tracks" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1h34c27 0 22 49 50 49h36M0 50h120M0 99h34c27 0 22-49 50-49" /></svg>
+  <div class="runner">{{ partial "mark.html" . }}<b>wait<span>for</span></b></div>
+  <div class="line"></div>
+  <div class="app">{{ partial "flow-icon" "run" }}<span>./app</span></div>
+</figure>

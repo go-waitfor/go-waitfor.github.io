@@ -1,0 +1,13 @@
+{{- /* Hextra scrolls wide tables horizontally. Make the scroll area keyboard-accessible. */ -}}
+<table tabindex="0">
+  <thead>
+    {{- range .THead }}
+      <tr>{{ range . }}<th scope="col">{{ .Text }}</th>{{ end }}</tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+      <tr>{{ range . }}<td>{{ .Text }}</td>{{ end }}</tr>
+    {{- end }}
+  </tbody>
+</table>

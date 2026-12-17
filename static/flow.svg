@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<g id="file"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h5"/></g>
+<g id="check"><path d="m4 12 5 5L20 6"/></g>
+<g id="web"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></g>
+<g id="db"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></g>
+<g id="run"><path d="m5 6 6 6-6 6m8 0h6"/></g>
+</svg>
