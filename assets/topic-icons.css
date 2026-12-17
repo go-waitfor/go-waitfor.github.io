@@ -1,0 +1,10 @@
+/* Use the theme's bundled icons without overriding its sidebar template. */
+{{ range site.Pages }}
+  {{ $url := .RelPermalink }}
+  {{ with .Params.icon }}
+    .hextra-sidebar-item > a[href="{{ $url }}"]::before {
+      content: "";
+      mask: url("data:image/svg+xml;base64,{{ index hugo.Data.icons . | base64Encode }}") center / contain no-repeat;
+    }
+  {{ end }}
+{{ end }}

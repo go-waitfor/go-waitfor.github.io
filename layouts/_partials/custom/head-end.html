@@ -1,0 +1,2 @@
+{{- $icons := resources.Get "topic-icons.css" | resources.ExecuteAsTemplate "icons.css" . | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $icons.RelPermalink }}" integrity="{{ $icons.Data.Integrity }}">

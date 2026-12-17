@@ -1,0 +1,9 @@
+{
+  "name": "waitfor-docs",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "flexsearch": "0.8.143",
+    "playwright": "1.62.1"
+  }
+}

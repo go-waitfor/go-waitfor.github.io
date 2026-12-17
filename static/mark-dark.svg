@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="836" viewBox="0 0 1120 836">
+  <title>waitfor binoculars looking up and to the right</title>
+  <g id="binoculars" transform="translate(560 557) rotate(-2.2)">
+    <g stroke-width="26" stroke-linejoin="round" id="outline" stroke="#FCEFD8">
+      <use xlink:href="#caps" />
+      <use xlink:href="#barrels" />
+      <use xlink:href="#rims" />
+    </g>
+    <g id="caps" fill="#0E2146" transform="rotate(-3 0 -444)">
+      <rect x="-343" y="-512" width="272" height="132" rx="66" />
+      <rect x="67" y="-512" width="272" height="132" rx="66" />
+    </g>
+    <path id="barrels" fill="#009FA5" d="M -504 -110 L -360 -370 C -338 -410 -308 -422 -267 -423 L -173 -425 Q -88 -427 -75 -359 L -34 -160 Q -33 -154 -27 -154 H 24 Q 30 -154 31 -160 L 72 -384 Q 84 -449 158 -452 L 253 -456 Q 316 -459 347 -403 L 504 -110 L 300 0 H -300 Z" />
+    <g id="rims" fill="#0E2146">
+      <circle cx="-294" cy="0" r="252" />
+      <circle cx="294" cy="0" r="252" />
+      <path id="bridge" d="M -110 -110 H 110 V 64.103 H 50.289 A 52 52 0 0 0 -50.289 64.103 H -110 Z" />
+    </g>
+    <g id="lenses" fill="#FCEFD8">
+      <circle cx="-294" cy="0" r="194" />
+      <circle cx="294" cy="0" r="194" />
+    </g>
+    <g id="pupils" fill="#0E2146">
+      <circle cx="-213" cy="-61" r="79" />
+      <circle cx="375" cy="-61" r="79" />
+    </g>
+    <g id="glints" fill="none" stroke="#009FA5" stroke-width="31" stroke-linecap="round">
+      <path d="M -420 -78 A 148 148 0 0 1 -351 -137" />
+      <path d="M 168 -78 A 148 148 0 0 1 237 -137" />
+    </g>
+  </g>
+</svg>

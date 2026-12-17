@@ -1,0 +1,5 @@
+| Integration | URL schemes | Ready when |
+| --- | --- | --- |
+{{ range where (site.GetPage "/integrations").RegularPages.ByWeight "Params.cli" true -}}
+| [{{ .Title }}](/integrations/#{{ .File.ContentBaseName }}) | `{{ delimit .Params.schemes "`, `" }}` | {{ .Params.ready }} |
+{{ end -}}

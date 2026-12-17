@@ -1,0 +1,8 @@
+{{- /* Return Markdown so the headings participate in Hugo's outline and search. */ -}}
+{{- range .Page.RegularPages.ByWeight }}
+## {{ .Title }} {#{{ .File.ContentBaseName }}}
+
+{{ index (split .RawContent "<!--more-->") 0 | safeHTML }}
+
+[{{ .Title }} details and Go package]({{ .RelPermalink }})
+{{ end -}}
