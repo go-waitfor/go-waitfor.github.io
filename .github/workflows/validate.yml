@@ -3,26 +3,43 @@ name: Validate documentation
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: docs-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: docs-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
+    if: github.event_name == 'pull_request' || (github.ref == 'refs/heads/main' && !github.event.deleted)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       GOMAXPROCS: "2"
       HUGO_VERSION: "0.171.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ env.EXPECTED_SHA }}
           persist-credentials: false
+
+      - name: Verify and record the checked-out revision
+        shell: bash
+        run: |
+          # GitHub expression comparisons ignore case. Require the exact branch name.
+          if [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "::error::Expected refs/heads/main"
+            exit 1
+          fi
+          mkdir -p artifacts
+          git rev-parse HEAD | tee artifacts/commit.txt
+          test "$(<artifacts/commit.txt)" = "$EXPECTED_SHA"
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -48,11 +65,9 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           make setup PLAYWRIGHT_FLAGS=--with-deps
 
-      - name: Check the PR head
+      - name: Build and check the site
         shell: bash
         run: |
-          mkdir -p artifacts
-          git rev-parse HEAD | tee artifacts/commit.txt
           make check 2>&1 | tee artifacts/checks.txt
           git diff --exit-code
 
@@ -64,8 +79,46 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: Package the static site for review
+      - name: Package the static site for GitHub Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public/
           retention-days: 14
+
+  deploy:
+    needs: check
+    if: >-
+      needs.check.result == 'success' &&
+      github.repository == 'go-waitfor/go-waitfor.github.io' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: docs-pages-production
+      queue: max
+      cancel-in-progress: false
+    steps:
+      - name: Verify main still points to the tested revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::Refusing to publish $GITHUB_SHA because main now points to $main_sha"
+            exit 1
+          fi
+
+      - name: Deploy the tested site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages
