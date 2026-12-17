@@ -1,0 +1,4 @@
+{{- /* Preserve Hextra's trigger and platform-specific shortcut. Let the visible
+       text name the button on desktop and use the title when collapsed. */ -}}
+{{- $button := partial "components/search-trigger.html" . -}}
+{{- replace $button "aria-label=" `aria-keyshortcuts="Control+k Meta+k" title=` 1 | safeHTML -}}

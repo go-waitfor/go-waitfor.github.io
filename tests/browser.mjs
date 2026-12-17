@@ -119,6 +119,8 @@ async function journey(page) {
   await page.setViewportSize({ width: 1440, height: 960 });
   await navigate(page, "/");
   await copyExample(page, "CLI", "sh");
+  const trigger = page.getByRole("button", { name: /^Search docs/ });
+  assert.equal(await trigger.getAttribute("aria-keyshortcuts"), "Control+k Meta+k");
   await page.getByRole("tab", { name: "CLI" }).focus();
   await page.keyboard.press("ArrowRight");
   await copyExample(page, "Go", "go");
@@ -144,15 +146,34 @@ async function journey(page) {
   assert.equal(await heading.locator("a").getAttribute("href"), "#filesystem");
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await trigger.click();
+  await page.getByRole("combobox").waitFor();
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "hidden" });
   const menu = page.getByRole("button", { name: "Menu", exact: true });
-  await menu.click();
+  const sidebar = page.locator("aside.hextra-sidebar-container");
+  await sidebar.waitFor({ state: "hidden" });
+  await menu.focus();
+  await page.keyboard.press("Enter");
+  await sidebar.waitFor({ state: "visible" });
   assert.equal(await menu.getAttribute("aria-expanded"), "true");
+  assert(await sidebar.evaluate((el) => el.contains(document.activeElement)));
   await page.keyboard.press("Escape");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  assert(await menu.evaluate((el) => document.activeElement === el));
+  await sidebar.waitFor({ state: "hidden" });
   await menu.click();
   await page.locator('aside a[href="/quick-start/"]:visible').click();
   await page.waitForURL("**/quick-start/");
   assert.equal(await menu.getAttribute("aria-expanded"), "false");
+  await navigate(page, "/installation/");
+  const table = page.getByRole("table").first();
+  await table.focus();
+  assert(await table.evaluate((el) => document.activeElement === el));
+  if (await table.evaluate((el) => el.scrollWidth > el.clientWidth)) {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction(() => document.querySelector("main table").scrollLeft > 0);
+  }
   await page.getByRole("button", { name: "Change theme" }).click();
   await page.getByRole("menuitemradio", { name: "Dark" }).click();
   await navigate(page, "/");
