@@ -1,0 +1,14 @@
+{
+  "/": ["quick-example", "how-it-works", "supported-resources", "next-steps"],
+  "/installation/": ["command-line-tool", "build-from-source", "verify-the-cli", "go-library", "upgrading-from-v1"],
+  "/quick-start/": ["create-a-test-directory", "wait-for-a-file", "try-a-failed-check", "try-your-own-command"],
+  "/command-line/": ["check-one-resource", "check-multiple-resources", "use-environment-variables", "handle-the-exit-status"],
+  "/go-library/": ["create-a-module", "run-a-check", "inspect-individual-results", "add-an-http-check"],
+  "/retries/": ["limit-attempts", "tune-the-delay", "set-a-deadline-in-go", "bound-concurrency", "stop-retrying"],
+  "/custom-checks/": ["define-a-resource", "run-the-example", "handle-failures", "register-a-scheme"],
+  "/integrations/": ["http", "postgresql", "mysql", "mongodb", "filesystem", "process", "connection-strings"],
+  "/standalone/": ["build-waitfor-fs", "path-handling", "options", "exit-codes"],
+  "/cli-reference/": ["usage", "options", "environment-variables", "output-and-exit-status"],
+  "/go-api/": ["runner-methods", "options", "results-and-errors", "run-a-command"],
+  "/troubleshooting/": ["unknown-scheme", "file-exists-but-the-check-fails", "service-starts-too-early", "wait-takes-too-long", "command-never-runs", "unexpected-exit-code"]
+}
