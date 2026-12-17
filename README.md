@@ -45,12 +45,6 @@ Open [the local site](http://127.0.0.1:8000/).
 
 ## Publish to GitHub Pages
 
-Before the first release, a maintainer should set **Build and deployment → Source**
-to **GitHub Actions** in [Settings → Pages](https://github.com/go-waitfor/go-waitfor.github.io/settings/pages).
-In [Settings → Environments](https://github.com/go-waitfor/go-waitfor.github.io/settings/environments),
-create or edit `github-pages`. Under **Deployment branches and tags**, choose
-**Selected branches and tags** and allow only the branch `main`. Leave tags disabled.
-
 Each push to `main` and each manual run on `main` checks the triggering commit.
 Only after checks and packaging succeed can the `deploy` job publish that run's
 `github-pages` artifact. Only this job has Pages and OIDC write permissions.
