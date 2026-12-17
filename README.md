@@ -25,10 +25,15 @@ make check
 - `make check` rebuilds, runs Go vet and tests, then checks the rendered site with Chromium.
   Screenshots go to `artifacts/screenshots/`. Generated files stay out of Git.
 
-The [PR workflow](.github/workflows/validate.yml) checks the PR head on Linux.
-It uploads `browser-evidence` with the commit, log and screenshots, plus a
-`github-pages` artifact containing the site. To review a downloaded Pages artifact,
-unzip it in an empty directory and serve the extracted site locally.
+The [Validate documentation workflow](.github/workflows/validate.yml) runs
+`make check` on Linux with read-only repository access. Pull requests to
+`main`, including forks, test the exact PR head and stop after packaging.
+New commits cancel earlier checks on the same PR.
+
+The `check` job saves `browser-evidence` with `commit.txt`, the check log and
+screenshots, plus a `github-pages` artifact containing the tested `public/`
+directory. Both expire after 14 days. To review the Pages artifact, unzip it
+in an empty directory and serve the extracted site locally.
 
 ```sh
 mkdir site
@@ -36,8 +41,45 @@ tar -xf artifact.tar -C site
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Open [the local site](http://127.0.0.1:8000/). The workflow has read-only repository
-access and ends after packaging.
+Open [the local site](http://127.0.0.1:8000/).
+
+## Publish to GitHub Pages
+
+Before the first release, a maintainer should set **Build and deployment → Source**
+to **GitHub Actions** in [Settings → Pages](https://github.com/go-waitfor/go-waitfor.github.io/settings/pages).
+In [Settings → Environments](https://github.com/go-waitfor/go-waitfor.github.io/settings/environments),
+create or edit `github-pages`. Under **Deployment branches and tags**, choose
+**Selected branches and tags** and allow only the branch `main`. Leave tags disabled.
+
+Each push to `main` and each manual run on `main` checks the triggering commit.
+Only after checks and packaging succeed can the `deploy` job publish that run's
+`github-pages` artifact. Only this job has Pages and OIDC write permissions.
+
+Deployments queue separately from PR checks. A new push leaves an active
+deployment running. Once a queued job gets its turn, it reads the current
+`main` SHA immediately before publishing. If the lookup fails or the SHA has
+changed, the job fails without publishing. This also prevents an old rerun
+from overwriting a newer release. If `main` advances after the comparison,
+the active deployment can finish before the newer one runs.
+
+- **Redeploy** the current revision from [Actions → Validate documentation](https://github.com/go-waitfor/go-waitfor.github.io/actions/workflows/validate.yml).
+  Choose **Run workflow**, select `main` and run the workflow. This checks and
+  packages the current commit again, even if an earlier artifact has expired.
+- **Roll back** by reverting the faulty change in a pull request. Review and
+  merge the revert so the normal `main` workflow publishes the corrected site.
+
+### First release checklist
+
+After merge and a successful deployment, verify the following.
+
+- [ ] Match the `github-pages` deployment SHA to the intended `main` commit and
+      `commit.txt` in the same run's `browser-evidence`.
+- [ ] Open the [homepage](https://go-waitfor.github.io/) and confirm the layout
+      and code styles load in light and dark modes.
+- [ ] Follow the [quick start](https://go-waitfor.github.io/quick-start/) and run the file example.
+- [ ] Search for `PostgreSQL` and open its integration guide.
+- [ ] Load the [HTTP integration](https://go-waitfor.github.io/integrations/http/)
+      directly and refresh to confirm the nested URL works.
 
 ## What the checks exercise
 
